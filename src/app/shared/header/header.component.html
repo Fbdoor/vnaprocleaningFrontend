@@ -1,0 +1,26 @@
+<header class="site-header" [class.is-scrolled]="scrolled">
+  <div class="container bar">
+    <a routerLink="/" class="brand" (click)="closeMenu()" aria-label="V&A Pro Cleaning home">
+      <img src="/images/logo.jpg" alt="V&A Pro Cleaning LLC logo" width="140" height="52" fetchpriority="high" />
+    </a>
+
+    <nav class="nav-links" [class.is-open]="menuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+      <a routerLink="/services" routerLinkActive="active" (click)="closeMenu()">Services</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+      <a href="tel:+19842199852" class="nav-phone">(984) 219-9852</a>
+      <a routerLink="/contact" class="btn btn--primary nav-cta" (click)="closeMenu()">Get a free quote</a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="primary-navigation"
+      aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,56 @@
+<section class="page-hero">
+  <img src="/images/services-hero.jpg" alt="Gloved hand cleaning a bathroom faucet" class="page-hero-bg" fetchpriority="high" />
+  <div class="page-hero-overlay"></div>
+  <div class="container page-hero-content">
+    <span class="eyebrow" style="color:#f3d9c9">Services</span>
+    <h1>A plan for every home, every schedule.</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="services-list">
+      <article class="service-row" *ngFor="let s of services; let i = index" appReveal>
+        <div class="service-row-head">
+          <h2>{{ s.name }}</h2>
+          <p>{{ s.desc }}</p>
+        </div>
+        <ul class="service-includes">
+          <li *ngFor="let item of s.includes">{{ item }}</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">Where we clean</span>
+      <h2>Serving homes across the Triangle</h2>
+      <p>We regularly clean homes in {{ serviceAreas.join(', ') }}, and the surrounding areas. Not sure if you're in range? Just ask.</p>
+    </div>
+    <div class="areas-chips">
+      <span class="chip" *ngFor="let area of serviceAreas">{{ area }}</span>
+    </div>
+
+    <details class="areas-more" appReveal>
+      <summary>See all towns we serve near {{ serviceAreas[0] }}</summary>
+      <p class="areas-more-text">
+        We also regularly clean homes in {{ extendedAreas.join(', ') }}, and nearby
+        communities throughout the greater Triangle. Not listed here? Just ask &mdash;
+        we're happy to check if your address is in range.
+      </p>
+    </details>
+  </div>
+</section>
+
+<section class="cta-banner" appReveal>
+  <div class="container cta-inner">
+    <div>
+      <h2>Not sure which plan fits your home?</h2>
+      <p>Tell us a bit about your space and we'll recommend the right plan.</p>
+    </div>
+    <a routerLink="/contact" class="btn btn--on-dark">Get your free quote</a>
+  </div>
+</section>

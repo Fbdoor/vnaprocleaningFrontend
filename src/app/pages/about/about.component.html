@@ -1,0 +1,71 @@
+<section class="page-hero">
+  <img src="/images/about-hero-bg.jpg" alt="Bright, freshly cleaned modern living room" class="page-hero-bg" fetchpriority="high" />
+  <div class="page-hero-overlay"></div>
+  <div class="container page-hero-content">
+    <span class="eyebrow" style="color:#f3d9c9">About us</span>
+    <h1>Cleaning homes across the Triangle, one detail at a time.</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-intro">
+    <div appReveal>
+      <span class="eyebrow">Our story</span>
+      <h2>Started local. Stayed local.</h2>
+      <p>
+        V&amp;A Pro Cleaning began with a simple idea: treat every home like it's our own.
+        What started as a two-person operation has grown into a trusted team serving Durham,
+        Raleigh, Chapel Hill, and the surrounding Triangle &mdash; but the standard hasn't changed.
+        Every visit still follows the same detail-first checklist, and every client still gets
+        a real person to call.
+      </p>
+      <p>
+        We're proud to hold a 5.0 rating across 34 Google reviews, built one spotless home
+        and one repeat client at a time.
+      </p>
+      <a routerLink="/contact" class="btn btn--primary">Get a free quote</a>
+    </div>
+    <img src="/images/mission.jpg" alt="Cleaner wiping down a bathroom sink" class="about-img" loading="lazy" width="640" height="800" appReveal />
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">Why homeowners choose us</span>
+      <h2>What you can count on, every visit</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card" *ngFor="let v of values" appReveal>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-split">
+    <img src="/images/mission1.jpg" alt="Mopping a hardwood floor to a clean shine" class="about-img" loading="lazy" width="640" height="800" appReveal />
+    <div appReveal>
+      <span class="eyebrow">Our mission</span>
+      <h2>Give you back the hours cleaning takes away.</h2>
+      <p>
+        A clean home shouldn't cost you your weekend. Our mission is to handle the deep,
+        detailed work so you can spend that time on the people and things that matter more.
+        That's the whole business, really &mdash; time back, and a home that feels like a reset
+        every time you walk in.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner" appReveal>
+  <div class="container cta-inner">
+    <div>
+      <h2>See the difference for yourself.</h2>
+      <p>Free quotes, no obligation, and a team that shows up on time.</p>
+    </div>
+    <a routerLink="/contact" class="btn btn--on-dark">Get your free quote</a>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+<section class="page-hero contact-hero">
+  <img src="/images/mission1.jpg" alt="Fresh, hand-mopped hardwood floor" class="page-hero-bg" fetchpriority="high" />
+  <div class="page-hero-overlay"></div>
+  <div class="container page-hero-content">
+    <span class="eyebrow" style="color:#f3d9c9">Contact</span>
+    <h1>Get your free quote in under two minutes.</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <aside class="contact-side">
+      <div class="card">
+        <h3>Reach us directly</h3>
+        <p><a href="tel:+19842199852">(984) 219-9852</a></p>
+        <p><a href="tel:+19198853855">(919) 885-3855</a></p>
+        <p><a href="mailto:vnacleaning.services1@gmail.com">vnacleaning.services1&#64;gmail.com</a></p>
+      </div>
+      <div class="card">
+        <h3>Service areas</h3>
+        <p>Durham, Raleigh, Chapel Hill, Cary, Morrisville, Hillsborough, and nearby.</p>
+      </div>
+      <div class="card">
+        <h3>Rated 5.0 on Google</h3>
+        <p>34 reviews from homeowners across the Triangle.</p>
+      </div>
+    </aside>
+
+    <form class="contact-form card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-row">
+        <label>
+          Cleaning type
+          <select formControlName="cleaningType">
+            <option value="" disabled selected>Select one</option>
+            <option value="Basic">Basic cleaning</option>
+            <option value="Deep">Deep cleaning</option>
+          </select>
+        </label>
+        <label>
+          Area to clean
+          <select formControlName="cleaningArea">
+            <option value="" disabled selected>Select one</option>
+            <option value="FullHouse">Full house</option>
+            <option value="SpecificArea">Specific area</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-row form-row--three" *ngIf="cleaningArea === 'FullHouse'">
+        <label>Square footage <input type="number" min="0" formControlName="squareFootage" placeholder="1800" /></label>
+        <label>Rooms <input type="number" min="0" formControlName="rooms" placeholder="3" /></label>
+        <label>Bathrooms <input type="number" min="0" formControlName="bathrooms" placeholder="2" /></label>
+      </div>
+
+      <label class="full" *ngIf="cleaningArea === 'SpecificArea'">
+        Describe the area
+        <textarea rows="3" formControlName="description" placeholder="e.g. kitchen and two bathrooms"></textarea>
+      </label>
+
+      <fieldset class="full services-fieldset" formArrayName="services">
+        <legend>Additional services (optional)</legend>
+        <label class="checkbox" *ngFor="let s of availableServices; let i = index">
+          <input type="checkbox" [formControlName]="i" />
+          {{ s }}
+        </label>
+      </fieldset>
+
+      <div class="form-row form-row--three">
+        <label>Preferred date <input type="date" formControlName="preferredDate" /></label>
+        <label>From <input type="time" formControlName="timeFrom" /></label>
+        <label>To <input type="time" formControlName="timeTo" /></label>
+      </div>
+
+      <div class="form-row">
+        <label>Email <input type="email" formControlName="email" placeholder="you@example.com" /></label>
+        <label>Phone <input type="tel" formControlName="phone" placeholder="(555) 555-5555" /></label>
+      </div>
+
+      <label class="checkbox full">
+        <input type="checkbox" formControlName="hasPets" />
+        We have pets at home
+      </label>
+
+      <label class="full">
+        Special instructions
+        <textarea rows="3" formControlName="specialInstructions" placeholder="Gate code, allergies, anything else we should know"></textarea>
+      </label>
+
+      <div class="honeypot" aria-hidden="true">
+        <label>Website
+          <input type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--primary full" [disabled]="submitting">
+        {{ submitting ? 'Sending...' : 'Request my free quote' }}
+      </button>
+
+      <p class="status-message" *ngIf="statusMessage" [class.is-success]="isSuccess" [class.is-error]="!isSuccess" role="status">
+        {{ statusMessage }}
+      </p>
+    </form>
+  </div>
+</section>

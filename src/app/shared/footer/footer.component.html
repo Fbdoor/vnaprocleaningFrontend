@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/images/logo.jpg" alt="V&A Pro Cleaning LLC logo" width="150" height="56" loading="lazy" />
+      <p>Detail-first house cleaning for homes across the Triangle. Family-owned, fully insured, and trusted with your keys.</p>
+      <div class="rating">
+        <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span>5.0 from 34 Google reviews</span>
+      </div>
+    </div>
+
+    <nav class="footer-col">
+      <h4>Company</h4>
+      <a routerLink="/about">About us</a>
+      <a routerLink="/services">Services</a>
+      <a routerLink="/contact">Get a free quote</a>
+      <a routerLink="/privacy">Privacy policy</a>
+    </nav>
+
+    <div class="footer-col">
+      <h4>Service areas</h4>
+      <p class="areas">
+        <span *ngFor="let area of serviceAreas; let last = last">{{ area }}<span *ngIf="!last">, </span></span>
+        and 10+ surrounding Triangle communities.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get in touch</h4>
+      <a href="tel:+19842199852">(984) 219-9852</a>
+      <a href="tel:+19198853855">(919) 885-3855</a>
+      <a href="mailto:vnacleaning.services1@gmail.com">vnacleaning.services1&#64;gmail.com</a>
+      <div class="socials">
+        <a href="https://www.facebook.com/profile.php?id=61579181680889" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+        <a href="https://www.instagram.com/v_a_procleaning" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {{ year }} V&amp;A Pro Cleaning LLC. All rights reserved.</p>
+  </div>
+</footer>

@@ -1,0 +1,86 @@
+<section class="hero">
+  <img src="/images/cleaning-bg.jpg" alt="" class="hero-bg" fetchpriority="high" />
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <span class="eyebrow" style="color:#f3d9c9">Durham &middot; Raleigh &middot; Chapel Hill</span>
+    <h1>A spotless home, without giving up your Saturday.</h1>
+    <p class="hero-lede">
+      V&amp;A Pro Cleaning is a family-run house cleaning team trusted across the Triangle.
+      Detail-first service, background-checked cleaners, and a checklist we follow every single visit.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/contact" class="btn btn--on-dark">Get a free quote</a>
+      <a href="tel:+19842199852" class="btn btn--outline hero-call">Call (984) 219-9852</a>
+    </div>
+    <div class="hero-trust">
+      <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span>5.0 rating &middot; 34 Google reviews</span>
+    </div>
+  </div>
+</section>
+
+<section class="section areas-strip">
+  <div class="container areas-inner">
+    <p class="areas-label">Proudly cleaning homes in</p>
+    <div class="areas-chips">
+      <span class="chip" *ngFor="let area of serviceAreas">{{ area }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">What we do</span>
+      <h2>Cleaning plans for every kind of home</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" *ngFor="let s of services" appReveal>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.desc }}</p>
+      </div>
+    </div>
+    <a routerLink="/services" class="btn btn--outline" appReveal>See all services</a>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps to a cleaner house</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card" *ngFor="let step of steps; let i = index" appReveal>
+        <span class="step-num">{{ i + 1 }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">Kind words</span>
+      <h2>What Triangle homeowners say</h2>
+    </div>
+    <div class="testimonial-grid">
+      <figure class="testimonial-card" *ngFor="let t of testimonials" appReveal>
+        <blockquote>&ldquo;{{ t.quote }}&rdquo;</blockquote>
+        <figcaption>&mdash; {{ t.name }}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner" appReveal>
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready for a cleaner home this week?</h2>
+      <p>Get a free, no-pressure quote in under two minutes.</p>
+    </div>
+    <a routerLink="/contact" class="btn btn--on-dark">Get your free quote</a>
+  </div>
+</section>
