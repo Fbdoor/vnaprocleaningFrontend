@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://vnaprocleaning.onrender.com/api'
+  apiUrl: 'https://vnaprocleaning.onrender.com/api'
 };
